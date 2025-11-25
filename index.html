@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calendario de turnos</title>
+
+  <!-- FullCalendar -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">⏱️</div>
+      <div class="brand-text">
+        <span class="brand-title">Horarios Picking</span>
+        <span class="brand-subtitle">Calendario compartido del equipo</span>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div id="profile-panel" class="profile-panel" style="display:none;">
+        <span class="profile-label">Mi color</span>
+        <input id="color-input" type="color" value="#0d6efd" />
+        <button id="save-color" class="btn btn-ghost">Guardar</button>
+      </div>
+
+      <div id="auth" class="auth-block">
+        <div id="user-info" class="user-info" style="display:none">
+          <span id="user-email" class="user-email"></span>
+          <button id="sign-out" class="btn btn-outline">Salir</button>
+        </div>
+
+        <div id="auth-form" class="auth-form">
+          <input id="full-name" type="text" placeholder="Nombre completo (registro)" />
+          <input id="email" type="email" placeholder="Email" />
+          <input id="password" type="password" placeholder="Contraseña" />
+          <button id="sign-up" class="btn btn-ghost">Crear cuenta</button>
+          <button id="sign-in" class="btn btn-primary">Entrar</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar-card">
+      <h2>Equipo</h2>
+      <p class="sidebar-caption">Colores y presencia en oficina</p>
+      <ul id="users-list" class="users-list"></ul>
+      <p class="sidebar-hint">
+        Cada usuario elige su color y sus turnos aparecen con ese color en el calendario.
+      </p>
+    </aside>
+
+    <section class="calendar-card">
+      <div class="calendar-header-row">
+        <div>
+          <h2>Calendario compartido</h2>
+          <p class="calendar-caption">
+            Click en una franja para crear un evento. Click en un evento para editar, repetir o eliminar.
+          </p>
+        </div>
+        <div class="calendar-controls">
+          <label class="calendar-filter-label">
+            Ver:
+            <select id="user-filter">
+              <option value="all">Todos</option>
+            </select>
+          </label>
+          <span id="weekly-hours-label" class="weekly-hours">0 h en esta semana</span>
+        </div>
+      </div>
+      <div id="calendar"></div>
+    </section>
+  </main>
+
+  <!-- MODAL DE EVENTO (CREAR / EDITAR) -->
+  <div id="event-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <header class="modal-header">
+        <div>
+          <h3 id="modal-header-title">Evento</h3>
+          <p id="modal-owner" class="modal-subtitle"></p>
+        </div>
+        <button id="close-modal-btn" class="btn-icon" aria-label="Cerrar">✕</button>
+      </header>
+
+      <div class="modal-body">
+        <div class="modal-row modal-row-column">
+          <span class="modal-label">Título</span>
+          <input
+            id="modal-title-input"
+            class="modal-input"
+            type="text"
+            placeholder="Ej: Turno oficina, Reunión con cliente..."
+          />
+        </div>
+
+        <div class="modal-row">
+          <span class="modal-label">Horario</span>
+          <span id="modal-time" class="modal-value"></span>
+        </div>
+
+        <div class="modal-row modal-row-column">
+          <span class="modal-label">Descripción</span>
+          <textarea
+            id="modal-desc-input"
+            class="modal-textarea"
+            rows="3"
+            placeholder="Notas, tareas, detalle del turno..."
+          ></textarea>
+        </div>
+
+        <div class="modal-row modal-row-column">
+          <span class="modal-label">Repetir semanalmente hasta</span>
+          <div class="repeat-controls">
+            <input type="date" id="repeat-end-date" />
+            <button id="repeat-confirm-btn" class="btn btn-ghost btn-sm">
+              Crear serie
+            </button>
+          </div>
+          <p class="modal-help">
+            Crea el mismo evento una vez por semana hasta la fecha seleccionada (solo si sos el creador).
+          </p>
+        </div>
+      </div>
+
+      <footer class="modal-footer">
+        <span id="modal-ownership-note" class="ownership-note"></span>
+        <div class="modal-footer-actions">
+          <button id="delete-event-btn" class="btn btn-danger">Eliminar</button>
+          <button id="save-event-btn" class="btn btn-primary">Guardar</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Tu app.js como módulo ES -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
